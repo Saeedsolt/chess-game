@@ -27,8 +27,8 @@ let selectedPiece;
 let pawnToPromote;
 let whiteCapturedPieces = [];
 let blackCapturedPieces = [];
-let blackTime = 30;
-let whiteTime = 30;
+let blackTime = 600;
+let whiteTime = 600;
 let timerId = null;
 
 
@@ -953,7 +953,7 @@ promotion.addEventListener("click", (e)=>{
 
 // دریافت رنگ و نوع مهره و برگرداندن مسیر تصویر آن
 function getPieceImage(color, type){
-    return `../image/${color}/${type}.jfif`;
+    return `./image/${color}/${type}.jfif`;
 }
 
 function switchPlayer(){
