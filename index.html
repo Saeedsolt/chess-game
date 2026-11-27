@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100e20">
+  <title>Chess — Play • Think • Win</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Chess home">
+        <span class="brand-icon">♞</span>
+        <span class="brand-copy">
+          <strong>Chess</strong>
+          <small>Play <i>•</i> Think <i>•</i> Win</small>
+        </span>
+      </a>
+
+      <nav class="top-actions" aria-label="منوی اصلی">
+        <button class="top-button primary" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg> <span>New Game</span></button>
+        <button class="top-button" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings preview-icon"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg> <span>Settings</span></button>
+        <button class="control-button primary-control new-game new-game2 " type="button"><span><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play preview-icon"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span></button>
+        <button class="control-button restart restart2 " type="button"><span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw preview-icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span></button>
+        <button class="control-button undo-button undo-button2" type="button"><span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-undo-2 preview-icon"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></span></button>
+        
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="تغییر تم">
+        <span style="margin-top: 4px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon preview-icon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span><span class="toggle-dot"></span>
+      </button>
+    </header>
+
+    <main class="layout">
+      <aside class="panel left-panel">
+        <section>
+          <h2 class="section-title"><span>ⓘ</span> Game Info</h2>
+          <div class="player-card player-1 active-player">
+            <div>
+
+              <span class="player-piece white-piece">♟</span>
+              <div><strong>You</strong><small>White</small></div>
+            </div>
+            <span class="timer timer-player-white">10:00</span>
+          </div>
+          <div class="versus">VS</div>
+          <div class="player-card player-2">
+            <div>
+
+              <span class="player-piece black-piece">♟</span>
+              <div><strong>Player 2</strong><small>Black</small></div>
+            </div>
+            <span class="timer timer-player-black">10:00</span>
+          </div>
+        </section>
+
+        <section class="status-section">
+          <h2 class="section-title"><span>⌁</span> Game Status</h2>
+          <div class="turn-status"><span class="status-dot"></span><strong class="turn">Your Turn!</strong></div>
+        </section>
+
+        <section class="captured-section">
+          <h2 class="section-title"><span>♜</span> Captured Pieces</h2>
+          <div class="captured-box">
+            <div class="captured-row light-captured" aria-label="مهره‌های سفید گرفته‌شده"></div>
+            <div class="captured-row dark-captured" aria-label="مهره‌های سیاه گرفته‌شده"></div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="board-panel" aria-label="صفحه شطرنج">
+        <div class="board-frame">
+          <div class="files top-files" aria-hidden="true">
+            <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span>
+          </div>
+          <div class="board-row">
+            <div class="ranks" aria-hidden="true">
+              <span>8</span><span>7</span><span>6</span><span>5</span>
+              <span>4</span><span>3</span><span>2</span><span>1</span>
+            </div>
+            <div class="chessboard" id="chessboard">
+              <!-- خانه‌ها و مهره‌ها در مرحله جاوااسکریپت ساخته می‌شوند. -->
+              <div class="board-placeholder"></div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <aside class="panel right-panel">
+
+          <button class="control-button primary-control new-game " type="button"><span><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play preview-icon"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span> <span>New Game</span></button>
+          <button class="control-button restart" type="button"><span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw preview-icon"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span> <span>Restart</span></button>
+          <button class="control-button undo-button" type="button"><span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-undo-2 preview-icon"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></span><span>Undo Move</span></button>
+        
+        
+
+        <div class="quote-art">
+          <div class="glow-orbit"></div>
+          <div class="quote-king">♚</div>
+          <p>Good moves<br>lead to victory.</p>
+          <span class="crown-line">────── ♛ ──────</span>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!--  باکس مودال -->
+
+<div class="promotion-overlay" id="promotionOverlay">
+
+  <div class="promotion-modal">
+
+    <div class="promotion-header">
+      <span class="promotion-label">SPECIAL MOVE</span>
+
+      <h2>Pawn Promotion</h2>
+
+      <p>Choose a piece to promote your pawn</p>
+    </div>
+
+    <div class="promotion-options">
+
+      <button class="promotion-option" data-piece="queen">
+        <img src="" alt="Queen" class="promotion-image">
+        <span>Queen</span>
+      </button>
+
+      <button class="promotion-option" data-piece="rook">
+        <img src"" alt="Rook" class="promotion-image">
+        <span>Rook</span>
+      </button>
+
+      <button class="promotion-option" data-piece="bishop">
+        <img src="" alt="Bishop" class="promotion-image">
+        <span>Bishop</span>
+      </button>
+
+      <button class="promotion-option" data-piece="knight">
+        <img src="" alt="Knight" class="promotion-image">
+        <span>Knight</span>
+      </button>
+
+    </div>
+
+    <div class="promotion-footer">
+      SELECT YOUR NEW PIECE
+    </div>
+
+  </div>
+
+</div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
