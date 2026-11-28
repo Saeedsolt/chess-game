@@ -251,6 +251,7 @@ function renderBoard() {
                 const clickedRow = Number(squareElement.dataset.row);
                 const clickedCol = Number(squareElement.dataset.col);  
                 
+                
                 if(gameOver) return;
                 
                 if(selectedSquare === null){
@@ -260,7 +261,7 @@ function renderBoard() {
                         const validMoves = getValidMoves({row: selectedSquare[0], col:selectedSquare[1]});
                         const validMoveEl = document.querySelectorAll(".valid-move");
                             validMoveEl.forEach((item)=>{
-                                item.classList.remove("valid-move")
+                                item.classList.remove("valid-move");
                         })
                         validMoves.forEach(move=>{
                             const squareElement = document.querySelector(`[data-row="${move.row}"][data-col="${move.col}"]`);
@@ -272,10 +273,11 @@ function renderBoard() {
 
                     
                 }else{
+                    const validMoveEl = document.querySelectorAll(".valid-move");
+                    
                     if (clickedRow === selectedSquare[0] && clickedCol === selectedSquare[1]) {
                         document.querySelector(`[data-row="${selectedSquare[0]}"][data-col="${selectedSquare[1]}"]`).classList.remove("selected");
-
-                        const validMoveEl = document.querySelectorAll(".valid-move");
+                        
 
                         validMoveEl.forEach((item) => {
                         item.classList.remove("valid-move");
@@ -283,13 +285,29 @@ function renderBoard() {
 
                 selectedSquare = null;
                 } else {
-                    movePiece(
-                        { row: selectedSquare[0], col: selectedSquare[1] },
-                        { row: clickedRow, col: clickedCol }
-                    );
+                        if(board[clickedRow -1][clickedCol -1].piece !== null && board[clickedRow -1][clickedCol -1].piece.color === currentPlayer){
+                        document.querySelector(`[data-row="${selectedSquare[0]}"][data-col="${selectedSquare[1]}"]`).classList.remove("selected")
+                        validMoveEl.forEach((item)=>{
+                            item.classList.remove("valid-move");
+                        })
+                        squareElement.classList.add("selected");
+                        selectedSquare = [clickedRow,clickedCol];
+                        const validMoves = getValidMoves({row: selectedSquare[0], col:selectedSquare[1]});
+                        validMoves.forEach((move)=>{
+                            const squareElement = document.querySelector(`[data-row="${move.row}"][data-col="${move.col}"]`);
+                            squareElement.classList.add("valid-move");
+                            
+                        })
+                    }else{
 
-                selectedSquare = null;
+                        movePiece(
+                            { row: selectedSquare[0], col: selectedSquare[1] },
+                            { row: clickedRow, col: clickedCol }
+                        );
+                        
+                        selectedSquare = null;
                     }
+                }
 
                     
 
@@ -784,7 +802,6 @@ function displayGameResult(result) {}
 
 // شروع مجدد بازی
 function resetGame() {
-    
     board = createBoard();
     gamePieces = initializePieces(board);
     moveHistory.length = 0;
@@ -796,6 +813,14 @@ function resetGame() {
     blackCapturedPieces= [];
     lightCaptured.innerHTML = "";
     darkCaptured.innerHTML = "";
+    if(timerId !== null){
+        clearInterval(timerId)
+        timerId = null
+    }
+    blackTime = 600;
+    whiteTime = 600;
+    timerBlack.textContent = "10:00";
+    timerWhite.textContent = "10:00";
     renderBoard();
 }
 
